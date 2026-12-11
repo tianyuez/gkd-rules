@@ -1,7 +1,7 @@
 {
   id: 2026121101,
   name: '本地-短视频信息流拦截',
-  version: 15,
+  version: 17,
   author: 'local',
   apps: [
     {
@@ -395,6 +395,15 @@
           rules: [
             { key: 1, matches: ['[text="GKD"]', '[text="卸载"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity' },
             { key: 2, matches: ['[text="GKD"]', '[text="Uninstall"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+          ],
+        },
+        {
+          key: 2,
+          name: '应用管理-出现 GKD 就返回',
+          desc: '在“应用管理”列表看到 GKD 就返回',
+          activityIds: 'com.vivo.settings.VivoSubSettings',
+          rules: [
+            { key: 1, matches: ['[text="应用管理"]', '[text*="GKD"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity' },
           ],
         },
       ],
