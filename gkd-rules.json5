@@ -1,7 +1,7 @@
 {
   id: 2026121101,
   name: '本地-短视频信息流拦截',
-  version: 12,
+  version: 15,
   author: 'local',
   apps: [
     {
@@ -340,6 +340,61 @@
             { key: 1, matches: '[text="全屏观看"]', action: 'back' },
             { key: 2, matches: '[text*="点击观看完整漫剧"]', action: 'back' },
             { key: 3, matches: '[text="短剧"][top<300]', action: 'back' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.android.packageinstaller',
+      name: '系统安装器',
+      groups: [
+        {
+          key: 1,
+          name: '取消卸载确认',
+          desc: '在系统卸载确认框点取消，防止 GKD 被卸载',
+          activityIds: 'com.android.packageinstaller.UninstallerActivity',
+          rules: [
+            { key: 1, matches: ['[text*="GKD"]', '[text="取消"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 2, matches: ['[text*="GKD"]', '[text="Cancel"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 3, matches: ['[text*="li.songe.gkd"]', '[text="取消"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 4, matches: ['[text*="li.songe.gkd"]', '[text="Cancel"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 5, matches: ['[desc*="GKD"]', '[text="取消"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 6, matches: ['[desc*="GKD"]', '[text="Cancel"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.google.android.packageinstaller',
+      name: '系统安装器 (Google)',
+      groups: [
+        {
+          key: 1,
+          name: '取消卸载确认',
+          activityIds: 'com.google.android.packageinstaller.UninstallerActivity',
+          rules: [
+            { key: 1, matches: ['[text*="GKD"]', '[text="取消"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 2, matches: ['[text*="GKD"]', '[text="Cancel"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 3, matches: ['[text*="li.songe.gkd"]', '[text="取消"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 4, matches: ['[text*="li.songe.gkd"]', '[text="Cancel"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 5, matches: ['[desc*="GKD"]', '[text="取消"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 6, matches: ['[desc*="GKD"]', '[text="Cancel"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.android.settings',
+      name: '设置',
+      groups: [
+        {
+          key: 1,
+          name: '阻止 GKD 卸载入口',
+          desc: '打开 GKD 应用信息页就返回，到不了卸载按钮',
+          activityIds: 'com.android.settings.applications.InstalledAppDetails',
+          rules: [
+            { key: 1, matches: ['[text="GKD"]', '[text="卸载"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 2, matches: ['[text="GKD"]', '[text="Uninstall"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity' },
           ],
         },
       ],
