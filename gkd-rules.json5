@@ -1,7 +1,7 @@
 {
   id: 2026121101,
   name: '本地-短视频信息流拦截',
-  version: 17,
+  version: 18,
   author: 'local',
   apps: [
     {
@@ -393,6 +393,7 @@
           desc: '打开 GKD 应用信息页就返回，到不了卸载按钮',
           activityIds: 'com.android.settings.applications.InstalledAppDetails',
           rules: [
+            { key: 3, matches: '[text*="GKD"]', action: 'back', actionMaximum: 1, resetMatch: 'activity' },
             { key: 1, matches: ['[text="GKD"]', '[text="卸载"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity' },
             { key: 2, matches: ['[text="GKD"]', '[text="Uninstall"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity' },
           ],
