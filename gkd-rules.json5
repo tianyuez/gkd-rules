@@ -1,7 +1,7 @@
 {
   id: 2026121101,
   name: '本地-短视频信息流拦截',
-  version: 18,
+  version: 19,
   author: 'local',
   apps: [
     {
@@ -405,6 +405,22 @@
           activityIds: 'com.vivo.settings.VivoSubSettings',
           rules: [
             { key: 1, matches: ['[text="应用管理"]', '[text*="GKD"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.bbk.launcher2',
+      name: 'vivo 桌面',
+      groups: [
+        {
+          key: 1,
+          name: '长按 GKD-拦截卸载',
+          desc: '长按 GKD 图标出现卸载菜单时返回',
+          activityIds: 'com.bbk.launcher2.Launcher',
+          rules: [
+            { key: 1, matches: ['[text*="GKD"]', '[text="卸载"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 2, matches: ['[text*="GKD"]', '[text="Uninstall"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity' },
           ],
         },
       ],
