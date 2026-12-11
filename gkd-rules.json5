@@ -1,7 +1,7 @@
 {
   id: 2026121101,
   name: '本地-短视频信息流拦截',
-  version: 11,
+  version: 12,
   author: 'local',
   apps: [
     {
@@ -157,10 +157,14 @@
       groups: [
         {
           key: 1,
-          name: '进入即返回',
+          name: '视频页-自动返回',
           activityIds: 'com.ss.android.article.news',
           rules: [
-            { key: 1, matches: '*', action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 1, matches: '[desc="全屏观看"]', action: 'back' },
+            { key: 2, matches: '[text="全屏观看"]', action: 'back' },
+            { key: 3, matches: '[text*="短剧"][top<300]', action: 'back' },
+            { key: 4, matches: '[text="放映厅"][top<300]', action: 'back' },
+            { key: 5, matches: ['[text="关注"][top<300]', '[text="推荐"][top<300]'], action: 'back' },
           ],
         },
       ],
