@@ -1,7 +1,7 @@
 {
   id: 2026121101,
   name: '本地-短视频信息流拦截',
-  version: 20,
+  version: 21,
   author: 'local',
   apps: [
     {
@@ -20,6 +20,24 @@
               action: 'back',
               actionMaximum: 1,
               resetMatch: 'activity',
+            },
+          ],
+        },
+        {
+          key: 2,
+          name: '视频号-关注/朋友/热门（另一种模式）',
+          desc: '顶部同时出现关注、朋友、热门时自动返回',
+          rules: [
+            {
+              key: 1,
+              matches: [
+                '[text="关注"]',
+                '[text="朋友"]',
+                '[text="热门"]',
+              ],
+              action: 'back',
+              actionMaximum: 1,
+              resetMatch: 'match',
             },
           ],
         },
