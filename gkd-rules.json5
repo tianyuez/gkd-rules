@@ -1,7 +1,7 @@
 {
   id: 2026121101,
   name: '本地-短视频信息流拦截',
-  version: 21,
+  version: 23,
   author: 'local',
   apps: [
     {
@@ -369,15 +369,15 @@
         {
           key: 1,
           name: '取消卸载确认',
-          desc: '在系统卸载确认框点取消，防止 GKD 被卸载',
+          desc: '在系统卸载确认框点取消，防止 BrainGuard 被卸载',
           activityIds: 'com.android.packageinstaller.UninstallerActivity',
           rules: [
-            { key: 1, matches: ['[text*="GKD"]', '[text="取消"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
-            { key: 2, matches: ['[text*="GKD"]', '[text="Cancel"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
-            { key: 3, matches: ['[text*="li.songe.gkd"]', '[text="取消"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
-            { key: 4, matches: ['[text*="li.songe.gkd"]', '[text="Cancel"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
-            { key: 5, matches: ['[desc*="GKD"]', '[text="取消"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
-            { key: 6, matches: ['[desc*="GKD"]', '[text="Cancel"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 1, matches: ['[text*="BrainGuard"]', '[text="取消"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 2, matches: ['[text*="BrainGuard"]', '[text="Cancel"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 3, matches: ['[text*="com.brainguard.app"]', '[text="取消"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 4, matches: ['[text*="com.brainguard.app"]', '[text="Cancel"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 5, matches: ['[desc*="BrainGuard"]', '[text="取消"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 6, matches: ['[desc*="BrainGuard"]', '[text="Cancel"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
           ],
         },
       ],
@@ -391,12 +391,12 @@
           name: '取消卸载确认',
           activityIds: 'com.google.android.packageinstaller.UninstallerActivity',
           rules: [
-            { key: 1, matches: ['[text*="GKD"]', '[text="取消"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
-            { key: 2, matches: ['[text*="GKD"]', '[text="Cancel"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
-            { key: 3, matches: ['[text*="li.songe.gkd"]', '[text="取消"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
-            { key: 4, matches: ['[text*="li.songe.gkd"]', '[text="Cancel"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
-            { key: 5, matches: ['[desc*="GKD"]', '[text="取消"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
-            { key: 6, matches: ['[desc*="GKD"]', '[text="Cancel"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 1, matches: ['[text*="BrainGuard"]', '[text="取消"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 2, matches: ['[text*="BrainGuard"]', '[text="Cancel"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 3, matches: ['[text*="com.brainguard.app"]', '[text="取消"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 4, matches: ['[text*="com.brainguard.app"]', '[text="Cancel"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 5, matches: ['[desc*="BrainGuard"]', '[text="取消"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 6, matches: ['[desc*="BrainGuard"]', '[text="Cancel"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
           ],
         },
       ],
@@ -407,22 +407,22 @@
       groups: [
         {
           key: 1,
-          name: '阻止 GKD 卸载入口',
-          desc: '打开 GKD 应用信息页就返回，到不了卸载按钮',
+          name: '阻止 BrainGuard 卸载入口',
+          desc: '打开 BrainGuard 应用信息页就返回，到不了卸载按钮',
           activityIds: 'com.android.settings.applications.InstalledAppDetails',
           rules: [
-            { key: 3, matches: '[text*="GKD"]', action: 'back', actionMaximum: 1, resetMatch: 'activity' },
-            { key: 1, matches: ['[text="GKD"]', '[text="卸载"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity' },
-            { key: 2, matches: ['[text="GKD"]', '[text="Uninstall"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 3, matches: '[text*="BrainGuard"]', action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 1, matches: ['[text="BrainGuard"]', '[text="卸载"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 2, matches: ['[text="BrainGuard"]', '[text="Uninstall"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity' },
           ],
         },
         {
           key: 2,
-          name: '应用管理-出现 GKD 就返回',
-          desc: '在“应用管理”列表看到 GKD 就返回',
+          name: '应用管理-出现 BrainGuard 就返回',
+          desc: '在“应用管理”列表看到 BrainGuard 就返回',
           activityIds: 'com.vivo.settings.VivoSubSettings',
           rules: [
-            { key: 1, matches: ['[text="应用管理"]', '[text*="GKD"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 1, matches: ['[text="应用管理"]', '[text*="BrainGuard"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity' },
           ],
         },
       ],
@@ -433,14 +433,32 @@
       groups: [
         {
           key: 1,
-          name: '长按 GKD-拦截卸载',
-          desc: '长按 GKD 图标出现卸载菜单时返回',
+          name: '长按 BrainGuard-拦截卸载',
+          desc: '长按 BrainGuard 图标出现卸载菜单时返回',
           activityIds: 'com.bbk.launcher2.Launcher',
           rules: [
-            { key: 1, matches: ['[text*="GKD"]', '[text="卸载"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity' },
-            { key: 2, matches: ['[text*="GKD"]', '[text="Uninstall"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity' },
-            { key: 3, matches: ['[text*="GKD"]', '[text="取消"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
-            { key: 4, matches: ['[text*="GKD"]', '[text="Cancel"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 1, matches: ['[text*="BrainGuard"]', '[text="卸载"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 2, matches: ['[text*="BrainGuard"]', '[text="Uninstall"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 3, matches: ['[text*="BrainGuard"]', '[text="取消"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+            { key: 4, matches: ['[text*="BrainGuard"]', '[text="Cancel"]'], action: 'click', actionMaximum: 1, resetMatch: 'activity' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.vivo.browser',
+      name: 'vivo 浏览器',
+      groups: [
+        {
+          key: 1,
+          name: '小视频顶栏',
+          desc: '顶栏出现推荐/小视频/视频/关注中任意两个时返回',
+          rules: [
+            { key: 1, matches: ['[text="推荐"]', '[text="小视频"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity', actionCd: 1500 },
+            { key: 2, matches: ['[text="推荐"]', '[text="视频"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity', actionCd: 1500 },
+            { key: 3, matches: ['[text="推荐"]', '[text="关注"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity', actionCd: 1500 },
+            { key: 4, matches: ['[text="小视频"]', '[text="关注"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity', actionCd: 1500 },
+            { key: 5, matches: ['[text="视频"]', '[text="关注"]'], action: 'back', actionMaximum: 1, resetMatch: 'activity', actionCd: 1500 },
           ],
         },
       ],
@@ -450,7 +468,7 @@
     {
       key: 1,
       name: '全应用-视频页自动返回',
-      desc: '匹配常见视频/短剧/竖屏信息流标志，命中后返回；可能误伤，可关闭',
+      desc: '匹配常见视频/短剧/竖屏信息流标志，命中后返回；可能误伤其他 App，可在规则配置文件中移除或调整',
       matchAnyApp: true,
       rules: [
         { key: 1, matches: '[text="全屏观看"]', action: 'back' },
